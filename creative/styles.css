@@ -4932,3 +4932,40 @@ summary:focus-visible {
     height: 9rem;
   }
 }
+
+/* Earth landing: keep the book and the blurb side by side on one row.
+   The decorative rings wrapper used to take a grid cell, which pushed the
+   book down to a second row and left a large empty gap. */
+.earth-landing__rings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 901px) {
+  .earth-landing {
+    min-height: 0;
+  }
+
+  .earth-landing__book {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .earth-landing__copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* Josh is decoration: never let him block clicks on the buttons */
+.earth-landing__josh {
+  pointer-events: none;
+}
+
+/* Leave room above Josh so he never sits on top of the buttons */
+@media (min-width: 901px) {
+  .earth-landing {
+    padding-bottom: clamp(14rem, 17vw, 17rem);
+  }
+}
