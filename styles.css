@@ -2759,3 +2759,125 @@ html:has(dialog[open]) {
     grid-template-columns: 1fr;
   }
 }
+/* ==========================================================================
+   Accessibility: larger, higher-contrast buttons (low-vision friendly)
+   Target: WCAG 2.2 AA. Button text >= 4.5:1 against its fill, button edges
+   >= 3:1 against the page behind them, 48px+ tap height, clear focus ring.
+   ========================================================================== */
+
+/* Visible keyboard focus on every link and control: dark ring + light halo
+   so it shows on both light and dark backgrounds. */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #111a3c;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #ffffff;
+}
+
+/* Shared button base: bigger text, taller target, thicker edge */
+.button {
+  min-height: 3.4rem;
+  padding: 1.05rem 1.7rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  border: 2px solid currentColor;
+}
+
+.button--dark {
+  border-color: var(--ink);
+}
+
+.button--light {
+  border-color: var(--ink);
+}
+
+.button--outline {
+  border-width: 2px;
+}
+
+/* Cyan buttons sit on white/paper (only ~2:1), so give them a dark edge */
+.nav-donate {
+  font-size: 0.95rem;
+  border: 2px solid var(--ink);
+}
+
+.about-book-button {
+  font-size: 1rem;
+  border: 2px solid var(--ink);
+}
+
+.book-detail__buy {
+  min-height: 3.4rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  border: 2px solid var(--ink);
+}
+
+/* Pathway cards: turn the thin underlined links into solid buttons */
+.pathway-card a {
+  min-height: 3.4rem;
+  padding: 0.95rem 1.25rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  border: 2px solid var(--ink);
+  color: var(--white);
+  background: var(--ink);
+}
+
+.pathway-card--dark a {
+  color: var(--ink);
+  background: var(--white);
+  border-color: var(--white);
+}
+
+.pathway-card a:hover {
+  color: var(--ink);
+  background: var(--white);
+}
+
+.pathway-card--dark a:hover {
+  color: var(--ink);
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.pathway-card a svg {
+  width: 1.4rem;
+  stroke-width: 2;
+}
+
+/* Author "View full bio" links: dark outlined button instead of a faint rule */
+.author-card__link {
+  min-height: 3.2rem;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  border: 2px solid var(--ink);
+}
+
+.author-card__link:hover {
+  color: var(--white);
+  background: var(--ink);
+}
+
+/* Bio page "Visit ..." link */
+.bio-page__body a {
+  min-height: 3.4rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  border: 2px solid var(--ink);
+}
+
+/* Testimonial audience tabs: darker idle text, bigger labels */
+.impact-testimonial__tabs button {
+  min-height: 3rem;
+  color: var(--ink);
+  font-size: 0.85rem;
+  border-color: var(--ink);
+}
+
+.impact-testimonial__tabs button:not(.is-active) {
+  color: #3f3f3c;
+}
