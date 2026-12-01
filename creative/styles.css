@@ -4905,3 +4905,30 @@ summary:focus-visible {
     width: auto;
   }
 }
+
+/* Launch scene: Courage to Rise book photo + Buy the book button under "Explore the book" */
+.space-buy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  margin-top: 2rem;
+}
+
+.space-buy__book {
+  width: auto;
+  height: 11rem;
+  object-fit: contain;
+  filter: drop-shadow(0.4rem 0.6rem 0.8rem rgba(17, 26, 60, 0.35));
+}
+
+.space-buy__button:hover {
+  color: #ffffff;
+  background: var(--space-ink);
+}
+
+@media (max-width: 600px) {
+  .space-buy__book {
+    height: 9rem;
+  }
+}
