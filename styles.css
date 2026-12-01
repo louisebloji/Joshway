@@ -820,6 +820,23 @@ html {
   opacity: 0.78;
 }
 
+.pathway-card > div:first-child {
+  margin-bottom: 1.5rem;
+}
+
+.pathway-card__image {
+  display: block;
+  width: 100%;
+  height: 11rem;
+  margin: auto 0 1.5rem;
+  object-fit: cover;
+}
+
+.pathway-card__image--book {
+  background: #faf6f6;
+  object-fit: contain;
+}
+
 .pathway-card a {
   display: flex;
   align-items: center;
@@ -1046,6 +1063,11 @@ html {
 }
 
 @media (max-width: 600px) {
+  .pathway-card__image {
+    height: 9rem;
+    margin-bottom: 1rem;
+  }
+
   .section {
     padding-top: 5rem;
     padding-bottom: 5rem;
