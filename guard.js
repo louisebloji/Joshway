@@ -57,14 +57,14 @@ if (location.protocol === 'file:') {
     const style = document.createElement('style')
     style.textContent = `
       .mode-switch{position:fixed;right:1.25rem;bottom:1.25rem;z-index:50;display:inline-flex;align-items:center;gap:.65rem;
-        padding:.9rem 1.3rem;border-radius:999px;font:800 .75rem/1 'Rethink Sans',system-ui,sans-serif;letter-spacing:.08em;
+        padding:1rem 1.45rem;border:2px solid currentColor;border-radius:999px;font:800 .9rem/1 'Rethink Sans',system-ui,sans-serif;letter-spacing:.08em;
         text-transform:uppercase;text-decoration:none;color:#fff;background:#111;box-shadow:0 10px 30px rgba(0,0,0,.28);
         transition:transform .25s ease,box-shadow .25s ease}
       .mode-switch i{font-style:normal;font-size:1rem;color:#42c6ee;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
       .mode-switch:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.35)}
       .mode-switch:hover i{transform:rotate(180deg) scale(1.3)}
-      .mode-switch:focus-visible{outline:3px solid #42c6ee;outline-offset:3px}
-      .mode-switch--creative{background:#fff;color:#06082d}
+      .mode-switch:focus-visible{outline:3px solid #111a3c;outline-offset:3px;box-shadow:0 0 0 6px #fff}
+      .mode-switch--creative{background:#fff;color:#06082d;border-color:#06082d}
       .mode-switch--creative i{color:#ff6b4a}`
     document.head.append(style)
     const a = document.createElement('a')
