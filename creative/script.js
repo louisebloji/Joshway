@@ -19,10 +19,6 @@ dropdown.addEventListener('mouseleave', () => setDropdown(false))
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDropdown(false) })
 document.addEventListener('click', (e) => { if (!dropdown.contains(e.target)) setDropdown(false) })
 
-/* Buy buttons: no destination yet */
-document.querySelectorAll('a[href="#buy-coming-soon"]').forEach((a) =>
-  a.addEventListener('click', (e) => e.preventDefault()),
-)
 
 /* Space flight: Josh follows the scroll */
 const flight = document.querySelector('.space-flight')
@@ -99,7 +95,7 @@ if (library) {
     { src: 'courage-preview-safe-circle.webp', alt: 'An open Courage to Rise spread where Cacie shares the truth and identifies a safe circle of trusted adults' },
     { src: 'courage-preview-try-again.webp', alt: 'An open Courage to Rise football spread where Cacie tries again and helps teammates get back up' },
   ]
-  const SHOP = 'https://joshway.org/shop/'
+  const SHOP = 'https://shop.joshway.org/'
   let book = DATA.books[0], page = 0, open = false
 
   const view = () => {

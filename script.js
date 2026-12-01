@@ -22,10 +22,6 @@ dropdown.addEventListener('mouseleave', () => setDropdown(false))
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDropdown(false) })
 document.addEventListener('click', (e) => { if (!dropdown.contains(e.target)) setDropdown(false) })
 
-/* Buy buttons: no destination yet, keep the animations */
-document.querySelectorAll('a[href="#buy-coming-soon"]').forEach((a) =>
-  a.addEventListener('click', (e) => e.preventDefault()),
-)
 
 /* Bookshelf (About the Book Series) */
 const shelf = document.getElementById('shelf')
@@ -72,9 +68,8 @@ if (shelf) {
       <div class="book-detail__copy">
         <span>BOOK ${b.number}</span><h3>${name(b)}</h3><p>${b.description}</p>
         <small>${b.cover ? 'Available title' : 'Title to be announced'}</small>
-        ${b.cover ? `<a class="book-detail__buy" href="#buy-coming-soon">Buy this book ${arrow}</a>` : ''}
+        ${b.cover ? `<a class="book-detail__buy" href="https://shop.joshway.org/">Buy this book ${arrow}</a>` : ''}
       </div>`
-    detail.querySelector('.book-detail__buy')?.addEventListener('click', (e) => e.preventDefault())
   }
   shelf.addEventListener('click', (e) => {
     const spine = e.target.closest('.bookshelf__spine')
