@@ -94,7 +94,7 @@ def landing(b,L):
       <p class="about-book-paragraph"><em class="about-book-title-inline">JOSHWAY and the Courage to Rise</em> follows one boy who discovers that true strength isn’t about being tough. It’s about facing big feelings and having the courage to ask for help. Brave choices, big heart, and a message every child needs to hear: you can be the hero of your own story.</p>
       <p class="about-book-paragraph"><strong class="about-book-impact-line">Buy a book, change a life.</strong> Every $15.99 paperback supports JOSHWAY®, the Easton, PA nonprofit helping young people build life skills and confidently find a pathway forward.</p>
     </div>
-    <div class="intro__actions"><a class="button button--outline about-book-button" href="#buy-coming-soon">Buy the book {A}</a></div>
+    <div class="intro__actions"><a class="button button--outline about-book-button" href="https://shop.joshway.org/">Buy the book {A}</a></div>
   </div>
 </section>
 <section class="pathways section" id="support">
@@ -102,11 +102,13 @@ def landing(b,L):
   <div class="section-heading section-heading--wide"><h2>Choose your next step.</h2><p>Clear pathways for families, schools, and community partners to engage with the project.</p></div>
   <div class="pathway-grid">
     <article class="pathway-card pathway-card--cyan"><div><p class="pathway-card__eyebrow">For Families</p><h3>Bring the story home.</h3><p class="pathway-card__description">Read Josh’s story together and start honest conversations about courage, resilience, and getting back up. It’s a book your family will come back to.</p></div>
-      <a href="#buy-coming-soon">Buy a copy {A}</a></article>
+      <img class="pathway-card__image pathway-card__image--book" src="{b}assets/pathway-book-cover.webp" alt="JOSHWAY and the Courage to Rise book" loading="lazy">
+      <a href="https://shop.joshway.org/">Buy a copy {A}</a></article>
     <article class="pathway-card pathway-card--paper"><div><p class="pathway-card__eyebrow">For Schools &amp; Organizations</p><h3>Request a reading.</h3><p class="pathway-card__description">Bring the JoshWay team to your classroom, library, or community event for a live reading that gets kids talking about courage and resilience.</p></div>
-      <div class="pathway-actions"><a class="pathway-action pathway-action--primary" href="#reading">Request a reading {A}</a>
-        <div class="pathway-action-coming-soon"><span class="pathway-action pathway-action--disabled" aria-disabled="true">Book the mascot</span><small>Coming soon</small></div></div></article>
+      <img class="pathway-card__image" src="{b}assets/pathway-reading-3d-printing.webp" alt="Young people at the JOSHWAY Lab watching a student present 3D printing designs" loading="lazy">
+      <a href="#reading">Request a reading {A}</a></article>
     <article class="pathway-card pathway-card--dark"><div><p class="pathway-card__eyebrow">For Supporters</p><h3>Put courage in every classroom.</h3><p class="pathway-card__description">Your donation puts books and readings in schools and communities that need them most, so more kids hear a story about rising through hard times.</p></div>
+      <img class="pathway-card__image" src="{b}assets/pathway-support-certificates.webp" alt="Students holding up their certificates with JOSHWAY mentors" loading="lazy">
       <a href="https://joshway.org/donate/">Donate to the cause {A}</a></article>
   </div>
 </section>
