@@ -65,7 +65,21 @@ if (location.protocol === 'file:') {
       .mode-switch:hover i{transform:rotate(180deg) scale(1.3)}
       .mode-switch:focus-visible{outline:3px solid #111a3c;outline-offset:3px;box-shadow:0 0 0 6px #fff}
       .mode-switch--creative{background:#fff;color:#06082d;border-color:#06082d}
-      .mode-switch--creative i{color:#ff6b4a}`
+      .mode-switch--creative i{color:#ff6b4a}
+      .mode-hint{position:fixed;right:1.25rem;bottom:5.6rem;z-index:51;display:flex;align-items:flex-start;gap:.35rem;
+        max-width:min(17rem,calc(100vw - 2.5rem));padding:.85rem .6rem .85rem 1.1rem;border:2px solid #06082d;border-radius:1rem;
+        background:#fff;color:#06082d;font:700 1rem/1.4 'Rethink Sans',system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.25);
+        opacity:0;transform:translateY(10px) scale(.92);transform-origin:85% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}
+      .mode-hint.is-shown{opacity:1;transform:none}
+      .mode-hint::after{content:'';position:absolute;right:2.4rem;bottom:-11px;width:18px;height:18px;background:#fff;
+        border-right:2px solid #06082d;border-bottom:2px solid #06082d;transform:rotate(45deg)}
+      .mode-hint a{color:inherit;text-decoration:none;padding:.1rem 0}
+      .mode-hint a:hover{text-decoration:underline}
+      .mode-hint button{flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;margin:-.35rem 0;border:0;border-radius:50%;
+        background:transparent;color:#06082d;font:700 1.35rem/1 system-ui,sans-serif;cursor:pointer}
+      .mode-hint button:hover{background:#e8ecf5}
+      .mode-hint a:focus-visible,.mode-hint button:focus-visible{outline:3px solid #06082d;outline-offset:2px}
+      @media (prefers-reduced-motion: reduce){.mode-hint{transition:opacity .2s ease;transform:none}}`
     document.head.append(style)
     const a = document.createElement('a')
     a.className = 'mode-switch' + (inCreative ? ' mode-switch--creative' : '')
@@ -73,9 +87,38 @@ if (location.protocol === 'file:') {
     a.innerHTML = (inCreative ? 'Switch to professional' : 'Switch to creative') + ' <i aria-hidden="true">✦</i>'
     document.body.append(a)
 
+    /* A speech bubble pointing at "Switch to creative" (professional pages only, until dismissed this visit) */
+    const HINT_KEY = 'joshway-hint-dismissed'
+    let hintGone = inCreative
+    try { hintGone = hintGone || sessionStorage.getItem(HINT_KEY) === '1' } catch {}
+    let hint = null
+    const dismissHint = () => {
+      try { sessionStorage.setItem(HINT_KEY, '1') } catch {}
+      if (!hint) return
+      const h = hint; hint = null
+      h.classList.remove('is-shown')
+      setTimeout(() => h.remove(), 400)
+    }
+    if (!hintGone) {
+      hint = document.createElement('div')
+      hint.className = 'mode-hint'
+      hint.setAttribute('role', 'note')
+      hint.innerHTML = '<a tabindex="-1">Click here for a more interactive, colorful version of the site!</a>' +
+        '<button type="button" aria-label="Close this tip">×</button>'
+      hint.querySelector('a').href = target
+      hint.querySelector('a').addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return
+        e.preventDefault(); dismissHint(); a.click()
+      })
+      hint.querySelector('button').addEventListener('click', dismissHint)
+      document.body.append(hint)
+      setTimeout(() => hint && hint.classList.add('is-shown'), 1200)
+    }
+
     a.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return
       e.preventDefault()
+      dismissHint()
       const r = a.getBoundingClientRect()
       const x = r.left + r.width / 2, y = r.top + r.height / 2
       try { sessionStorage.setItem(KEY, JSON.stringify({ x, y, color: COLOR })) } catch {}
