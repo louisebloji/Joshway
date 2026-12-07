@@ -66,20 +66,27 @@ if (location.protocol === 'file:') {
       .mode-switch:focus-visible{outline:3px solid #111a3c;outline-offset:3px;box-shadow:0 0 0 6px #fff}
       .mode-switch--creative{background:#fff;color:#06082d;border-color:#06082d}
       .mode-switch--creative i{color:#ff6b4a}
-      .mode-hint{position:fixed;right:1.25rem;bottom:5.6rem;z-index:51;display:flex;align-items:flex-start;gap:.35rem;
+      .mode-hint{position:fixed;right:1.25rem;bottom:10.25rem;z-index:51;display:flex;align-items:flex-start;gap:.35rem;
         max-width:min(17rem,calc(100vw - 2.5rem));padding:.85rem .6rem .85rem 1.1rem;border:2px solid #06082d;border-radius:1rem;
         background:#fff;color:#06082d;font:700 1rem/1.4 'Rethink Sans',system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.25);
         opacity:0;transform:translateY(10px) scale(.92);transform-origin:85% 100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}
       .mode-hint.is-shown{opacity:1;transform:none}
-      .mode-hint::after{content:'';position:absolute;right:2.4rem;bottom:-11px;width:18px;height:18px;background:#fff;
-        border-right:2px solid #06082d;border-bottom:2px solid #06082d;transform:rotate(45deg)}
+      .mode-hint__arrow{position:absolute;top:calc(100% + 2px);right:1.6rem;width:72px;height:80px;overflow:visible;pointer-events:none}
+      .mode-hint__arrow path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .mode-hint__arrow .halo{stroke:#fff;stroke-width:9}
+      .mode-hint__arrow .ink{stroke:#06082d;stroke-width:4}
+      .mode-hint__arrow .line{stroke-dasharray:1;stroke-dashoffset:1}
+      .mode-hint__arrow .head{opacity:0}
+      .mode-hint.is-shown .mode-hint__arrow .line{transition:stroke-dashoffset .9s cubic-bezier(.45,0,.3,1) .35s;stroke-dashoffset:0}
+      .mode-hint.is-shown .mode-hint__arrow .head{transition:opacity .2s ease 1.2s;opacity:1}
       .mode-hint a{color:inherit;text-decoration:none;padding:.1rem 0}
       .mode-hint a:hover{text-decoration:underline}
       .mode-hint button{flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;margin:-.35rem 0;border:0;border-radius:50%;
         background:transparent;color:#06082d;font:700 1.35rem/1 system-ui,sans-serif;cursor:pointer}
       .mode-hint button:hover{background:#e8ecf5}
       .mode-hint a:focus-visible,.mode-hint button:focus-visible{outline:3px solid #06082d;outline-offset:2px}
-      @media (prefers-reduced-motion: reduce){.mode-hint{transition:opacity .2s ease;transform:none}}`
+      @media (prefers-reduced-motion: reduce){.mode-hint{transition:opacity .2s ease;transform:none}
+        .mode-hint__arrow .line,.mode-hint__arrow .head{transition:none!important;stroke-dashoffset:0;opacity:1}}`
     document.head.append(style)
     const a = document.createElement('a')
     a.className = 'mode-switch' + (inCreative ? ' mode-switch--creative' : '')
@@ -87,7 +94,7 @@ if (location.protocol === 'file:') {
     a.innerHTML = (inCreative ? 'Switch to professional' : 'Switch to creative') + ' <i aria-hidden="true">✦</i>'
     document.body.append(a)
 
-    /* A speech bubble pointing at "Switch to creative" (professional pages only, until dismissed this visit) */
+    /* A speech bubble with a swirly arrow pointing at "Switch to creative" (professional pages only, until dismissed this visit) */
     const HINT_KEY = 'joshway-hint-dismissed'
     let hintGone = inCreative
     try { hintGone = hintGone || sessionStorage.getItem(HINT_KEY) === '1' } catch {}
@@ -103,8 +110,12 @@ if (location.protocol === 'file:') {
       hint = document.createElement('div')
       hint.className = 'mode-hint'
       hint.setAttribute('role', 'note')
-      hint.innerHTML = '<a tabindex="-1">Click here for a more interactive, colorful version of the site!</a>' +
-        '<button type="button" aria-label="Close this tip">×</button>'
+      const swirl = 'M14 2 C 4 20, 8 38, 26 38 C 44 38, 46 18, 32 16 C 16 14, 14 40, 30 54 C 40 63, 50 68, 56 76', head = 'M44 72 L57 77 L56 63'
+      hint.innerHTML = '<a tabindex="-1">Click here for a more interactive experience!</a>' +
+        '<button type="button" aria-label="Close this tip">×</button>' +
+        '<svg class="mode-hint__arrow" viewBox="0 0 72 80" aria-hidden="true">' +
+        `<path class="halo line" pathLength="1" d="${swirl}"/><path class="halo head" d="${head}"/>` +
+        `<path class="ink line" pathLength="1" d="${swirl}"/><path class="ink head" d="${head}"/></svg>`
       hint.querySelector('a').href = target
       hint.querySelector('a').addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return
