@@ -4905,3 +4905,16 @@ summary:focus-visible {
     width: auto;
   }
 }
+
+/* Buy button above the book cover in the earth landing */
+.earth-landing__book {
+  align-content: center;
+  gap: 2rem;
+}
+
+.earth-landing__book-buy {
+  position: relative;
+  z-index: 4;
+  font-size: 1.1rem;
+  box-shadow: 0.35rem 0.35rem 0 rgba(17, 26, 60, 0.2);
+}
