@@ -199,117 +199,144 @@ if (impact) {
   render()
 }
 
-/* ===== Request a reading dialog ===== */
+/* ===== Request a reading =====
+   Every "#reading" link opens the request form in a dialog, except on pages
+   that hold the form inline (Community Impact), where the link scrolls to it. */
 ;(() => {
-  // Paste your Formspree / Netlify / own endpoint here to receive requests by email.
-  // e.g. 'https://formspree.io/f/xxxxxxx'. While empty, requests are NOT sent anywhere.
+  // Paste a Formspree / Netlify / own endpoint here to receive requests directly,
+  // e.g. 'https://formspree.io/f/xxxxxxx'. While it is empty, "Send request" opens
+  // the visitor's email app with the request filled in, addressed to READING_EMAIL.
   const FORM_ENDPOINT = ''
+  const READING_EMAIL = 'info@joshway.org'
+  const ARROW = '<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg>'
 
-  /* Inject the dialog markup if the page doesn't already have it */
-  if (!document.getElementById('reading-dialog')) {
-    document.body.insertAdjacentHTML('beforeend', `<dialog class="reading-dialog" id="reading-dialog" aria-labelledby="reading-title">
-<div class="reading-dialog__panel">
-  <button class="reading-dialog__close" type="button" data-close aria-label="Close">&times;</button>
-  <form class="reading-form" novalidate>
+  const formHTML = (p) => `<form class="reading-form" novalidate>
     <div class="eyebrow">REQUEST A READING</div>
-    <h2 id="reading-title">Bring the JoshWay team to your room.</h2>
-    <p class="reading-form__intro">Tell us a little about your event and we’ll follow up to find a date.</p>
+    <h2 id="${p}-title">Bring the JoshWay team to your room.</h2>
+    <p class="reading-form__intro">Tell us a little about your classroom, library, or community event and we’ll follow up to find a date.</p>
     <div class="field-grid">
-      <div class="field"><label for="rr-name">Your name</label><input id="rr-name" name="name" type="text" autocomplete="name" required><span class="field__error"></span></div>
-      <div class="field"><label for="rr-email">Email</label><input id="rr-email" name="email" type="email" autocomplete="email" required><span class="field__error"></span></div>
-      <div class="field field--wide"><label for="rr-org">School or organization</label><input id="rr-org" name="organization" type="text" autocomplete="organization" required><span class="field__error"></span></div>
-      <div class="field"><label for="rr-type">Event type</label><select id="rr-type" name="type" required><option value="">Choose one</option><option>Classroom</option><option>Library</option><option>Community event</option><option>Other</option></select><span class="field__error"></span></div>
-      <div class="field"><label for="rr-date">Preferred date</label><input id="rr-date" name="date" type="date" required><span class="field__error"></span></div>
-      <div class="field"><label for="rr-size">Number of children</label><input id="rr-size" name="size" type="number" min="1" inputmode="numeric" required><span class="field__error"></span></div>
-      <div class="field field--wide"><label for="rr-msg">Anything else we should know? (optional)</label><textarea id="rr-msg" name="message"></textarea><span class="field__error"></span></div>
+      <div class="field"><label for="${p}-name">Your name</label><input id="${p}-name" name="name" type="text" autocomplete="name" required><span class="field__error"></span></div>
+      <div class="field"><label for="${p}-email">Email</label><input id="${p}-email" name="email" type="email" autocomplete="email" required><span class="field__error"></span></div>
+      <div class="field field--wide"><label for="${p}-org">School or organization</label><input id="${p}-org" name="organization" type="text" autocomplete="organization" required><span class="field__error"></span></div>
+      <div class="field"><label for="${p}-type">Event type</label><select id="${p}-type" name="type" required><option value="">Choose one</option><option>Classroom</option><option>Library</option><option>Community event</option><option>Other</option></select><span class="field__error"></span></div>
+      <div class="field"><label for="${p}-date">Preferred date</label><input id="${p}-date" name="date" type="date" required><span class="field__error"></span></div>
+      <div class="field"><label for="${p}-size">Number of children</label><input id="${p}-size" name="size" type="number" min="1" inputmode="numeric" required><span class="field__error"></span></div>
+      <div class="field field--wide"><label for="${p}-msg">Anything else we should know? (optional)</label><textarea id="${p}-msg" name="message"></textarea><span class="field__error"></span></div>
       <div class="field--hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
     </div>
-    <button class="button button--dark" type="submit">Send request <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+    <button class="button button--dark" type="submit">Send request ${ARROW}</button>
     <p class="reading-form__status" role="status" aria-live="polite"></p>
   </form>
   <div class="reading-success" hidden>
     <svg class="reading-success__check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
     <h2 tabindex="-1">Thank you, <span class="reading-success__name"></span>.</h2>
-    <p>We’ve got your request and will be in touch soon to talk about a date.</p>
-    <button class="button button--dark" type="button" data-close>Close</button>
-  </div>
-</div>
-</dialog>`)
-  }
+    <p class="reading-success__text"></p>
+    <button class="button button--dark" type="button" data-again>Send another request</button>
+  </div>`
 
-  /* Request a reading dialog */
-  const dlg = document.getElementById('reading-dialog')
-  const form = dlg.querySelector('form')
-  const done = dlg.querySelector('.reading-success')
-  const status = dlg.querySelector('.reading-form__status')
-  const submit = form.querySelector('button[type="submit"]')
-  const submitHTML = submit.innerHTML
-  const dateInput = form.querySelector('[name="date"]')
   const messages = {
     name: 'Please tell us your name.', email: 'Please enter a valid email address.',
     organization: 'Please add your school or organization.', type: 'Please choose an event type.',
     date: 'Please pick a preferred date.', size: 'Please enter how many children.',
   }
-  let opener = null
 
-  const clearErrors = () => form.querySelectorAll('.field').forEach((f) => {
-    f.querySelector('.field__error').textContent = ''
-    f.querySelector('[name]').removeAttribute('aria-invalid')
-  })
-  const validate = () => {
-    let first = null
-    form.querySelectorAll('[required]').forEach((f) => {
-      const bad = !f.checkValidity()
-      f.setAttribute('aria-invalid', String(bad))
-      f.closest('.field').querySelector('.field__error').textContent = bad ? messages[f.name] : ''
-      if (bad && !first) first = f
+  const setup = (wrap) => {
+    const form = wrap.querySelector('form')
+    const done = wrap.querySelector('.reading-success')
+    const status = form.querySelector('.reading-form__status')
+    const submit = form.querySelector('button[type="submit"]')
+    const submitHTML = submit.innerHTML
+    const clearErrors = () => form.querySelectorAll('.field').forEach((f) => {
+      f.querySelector('.field__error').textContent = ''
+      f.querySelector('[name]').removeAttribute('aria-invalid')
     })
-    first?.focus()
-    return !first
+    const reset = () => {
+      form.reset(); clearErrors(); status.textContent = ''
+      form.hidden = false; done.hidden = true
+      form.querySelector('[name="date"]').min = new Date().toISOString().slice(0, 10)
+    }
+    const validate = () => {
+      let first = null
+      form.querySelectorAll('[required]').forEach((f) => {
+        const bad = !f.checkValidity()
+        f.setAttribute('aria-invalid', String(bad))
+        f.closest('.field').querySelector('.field__error').textContent = bad ? messages[f.name] : ''
+        if (bad && !first) first = f
+      })
+      first?.focus()
+      return !first
+    }
+    form.addEventListener('input', (e) => {
+      if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) {
+        e.target.setAttribute('aria-invalid', 'false')
+        e.target.closest('.field').querySelector('.field__error').textContent = ''
+      }
+    })
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      if (form.querySelector('[name="website"]').value) return // honeypot
+      if (!validate()) return
+      const data = Object.fromEntries(new FormData(form))
+      delete data.website
+      submit.disabled = true; submit.textContent = 'Sending…'; status.textContent = ''
+      try {
+        let text
+        if (FORM_ENDPOINT) {
+          const res = await fetch(FORM_ENDPOINT, {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(data),
+          })
+          if (!res.ok) throw new Error(res.status)
+          text = 'We’ve got your request and will be in touch soon to talk about a date.'
+        } else {
+          const body = [
+            `Name: ${data.name}`, `Email: ${data.email}`, `School or organization: ${data.organization}`,
+            `Event type: ${data.type}`, `Preferred date: ${data.date}`, `Number of children: ${data.size}`,
+            '', data.message || '',
+          ].join('\n')
+          location.href = `mailto:${READING_EMAIL}?subject=${encodeURIComponent(`Reading request: ${data.organization}`)}&body=${encodeURIComponent(body)}`
+          text = `Your email app should now open with your request filled in. Press send there and we’ll be in touch about a date. If it didn’t open, email us at ${READING_EMAIL}.`
+        }
+        done.querySelector('.reading-success__name').textContent = data.name.split(' ')[0]
+        done.querySelector('.reading-success__text').textContent = text
+        form.hidden = true; done.hidden = false
+        done.querySelector('h2').focus()
+      } catch {
+        status.textContent = `Something went wrong. Please try again in a moment, or email us at ${READING_EMAIL}.`
+      } finally {
+        submit.disabled = false; submit.innerHTML = submitHTML
+      }
+    })
+    done.querySelector('[data-again]').addEventListener('click', () => { reset(); form.querySelector('input').focus() })
+    reset()
+    return reset
   }
 
+  /* Inline form, on pages that have a [data-reading-inline] slot */
+  const inline = document.querySelector('[data-reading-inline]')
+  if (inline) {
+    inline.innerHTML = formHTML('rri')
+    setup(inline)
+    return
+  }
+
+  /* Otherwise, a dialog that every "#reading" link opens */
+  document.body.insertAdjacentHTML('beforeend', `<dialog class="reading-dialog" id="reading-dialog" aria-labelledby="rr-title">
+<div class="reading-dialog__panel">
+  <button class="reading-dialog__close" type="button" data-close aria-label="Close">&times;</button>
+  ${formHTML('rr')}
+</div>
+</dialog>`)
+  const dlg = document.getElementById('reading-dialog')
+  const reset = setup(dlg)
+  let opener = null
   document.querySelectorAll('a[href="#reading"]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault()
     opener = a
-    form.reset(); clearErrors(); status.textContent = ''
-    form.hidden = false; done.hidden = true
-    dateInput.min = new Date().toISOString().slice(0, 10)
+    reset()
     dlg.showModal()
   }))
   dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()))
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
   dlg.addEventListener('close', () => opener?.focus())
-  form.addEventListener('input', (e) => {
-    if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) {
-      e.target.setAttribute('aria-invalid', 'false')
-      e.target.closest('.field').querySelector('.field__error').textContent = ''
-    }
-  })
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault()
-    if (form.querySelector('[name="website"]').value) return // honeypot
-    if (!validate()) return
-    const data = Object.fromEntries(new FormData(form))
-    delete data.website
-    submit.disabled = true; submit.textContent = 'Sending…'; status.textContent = ''
-    try {
-      if (FORM_ENDPOINT) {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data),
-        })
-        if (!res.ok) throw new Error(res.status)
-      } else {
-        console.warn('FORM_ENDPOINT is empty, so this request was not sent anywhere:', data)
-      }
-      done.querySelector('.reading-success__name').textContent = data.name.split(' ')[0]
-      form.hidden = true; done.hidden = false
-      done.querySelector('h2').focus()
-    } catch {
-      status.textContent = 'Something went wrong. Please try again in a moment.'
-    } finally {
-      submit.disabled = false; submit.innerHTML = submitHTML
-    }
-  })
 })()

@@ -78,7 +78,8 @@ def landing(b,L):
     <div class="eyebrow hero-innovation-label">JOSHWAY INNOVATION</div>
     <h1>Courage creates<br>a way forward.</h1>
     <p class="hero__intro">A dedicated space for the story, purpose, and community impact behind Courage to Rise.</p>
-    <a class="button button--dark hero-project-button" href="{L('about-the-book-series/')}">Explore the book project {A}</a>
+    <div class="hero__actions"><a class="button button--dark hero-project-button" href="{L('about-the-book-series/')}">Explore the book project {A}</a>
+      <a class="button button--outline hero-buy-button" href="https://shop.joshway.org/">Buy the book {A}</a></div>
   </div>
   <div class="hero__book"><div class="book-showcase" aria-label="The JOSHWAY book series">
     <a class="book-scene book-scene--courage" href="{L('about-the-book-series/')}#book-series-books" aria-label="Explore JOSHWAY and the Courage to Rise"><div class="book"><img class="book__cover" src="{b}assets/joshway-courage-to-rise-cover.png" alt="JOSHWAY and the Courage to Rise book cover"></div></a>
@@ -125,7 +126,8 @@ def series(b,L):
     purpose=''.join(f'<article class="series-purpose__card"><div class="series-purpose__icon"><svg aria-hidden="true" viewBox="0 0 32 32">{p}</svg></div><span>0{i+1}</span><h3>{t}</h3><p>{d}</p></article>' for i,(p,t,d) in enumerate(icons))
     return f'''<main class="series-page" id="top">
 <section class="series-section series-library" id="book-series-books">
-  <div class="series-section__heading"><div class="section-label">THE BOOKS</div><h2>A growing shelf of stories for growing minds.</h2><p>Select a spine to pull a book from the shelf and learn more.</p></div>
+  <div class="series-section__heading"><div class="section-label">THE BOOKS</div><h2>A growing shelf of stories for growing minds.</h2><p>Select a spine to pull a book from the shelf and learn more.</p>
+    <div class="series-heading-actions"><a class="button button--dark" href="https://shop.joshway.org/">Buy the book {A}</a></div></div>
   <div class="bookshelf">
     <div class="bookshelf__case" aria-label="Interactive book series shelf"><div class="bookshelf__books" id="shelf"></div><div class="bookshelf__board" aria-hidden="true"></div></div>
     <article class="book-detail" id="book-detail"></article>
@@ -149,8 +151,17 @@ def impact(b,L):
   <div class="impact-page__image-label"><span>BOOK READINGS</span><strong>Stories shared in community</strong></div></div>
 <section class="impact-page__content">
   <div><div class="series-kicker">COMMUNITY IMPACT</div><h1>A story can stay with a child long after the reading ends.</h1>
-  <p>Shared readings create a welcoming place for children, families, and teachers to talk about courage, feelings, and the strength of asking for help.</p></div>
+  <p>Shared readings create a welcoming place for children, families, and teachers to talk about courage, feelings, and the strength of asking for help.</p>
+  <div class="impact-actions"><a class="button button--dark" href="#reading">Request a reading {A}</a><a class="button button--outline" href="https://shop.joshway.org/">Buy the book {A}</a></div></div>
   <div class="impact-testimonial" id="testimonials"></div>
+</section>
+<section class="impact-reading" id="reading" aria-labelledby="rri-title">
+  <div class="impact-reading__inner" data-reading-inline><p class="impact-reading__fallback">To request a reading, email <a href="mailto:info@joshway.org?subject=Reading%20request">info@joshway.org</a>.</p></div>
+</section>
+<section class="impact-donate" id="donate">
+  <div><div class="eyebrow">SUPPORT THE CAUSE</div><h2>Put courage in every classroom.</h2>
+  <p>Every donation helps put JOSHWAY books and live readings in the schools and communities that need them most. Your gift also supports JOSHWAY®, the Easton, PA nonprofit helping young people build life skills and confidently find a pathway forward.</p></div>
+  <a class="button button--light" href="https://joshway.org/donate/">Donate to JOSHWAY {A}</a>
 </section>
 </main>'''
 

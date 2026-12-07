@@ -4918,3 +4918,174 @@ summary:focus-visible {
   font-size: 1.1rem;
   box-shadow: 0.35rem 0.35rem 0 rgba(17, 26, 60, 0.2);
 }
+
+/* ==========================================================================
+   Easier-to-find key actions: Buy the book near the top of each page,
+   Request a reading form and Donate blurb on Community Impact
+   ========================================================================== */
+
+/* Home hero: Explore + Buy the book side by side */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.hero__actions .button {
+  margin-top: 0;
+}
+
+.hero-buy-button {
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--ink);
+}
+
+.hero-buy-button:hover {
+  color: var(--white);
+  background: var(--ink);
+}
+
+/* About the Book Series: Buy the book under the page heading */
+.series-heading-actions {
+  margin-top: 1.75rem;
+}
+
+.series-heading-actions .button {
+  margin-top: 0;
+}
+
+/* Community Impact: actions under the intro paragraph */
+.impact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.impact-actions .button {
+  margin-top: 0;
+}
+
+.impact-actions .button--outline {
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--ink);
+}
+
+.impact-actions .button--outline:hover {
+  color: var(--white);
+  background: var(--ink);
+}
+
+/* Community Impact: inline reading request form */
+.impact-reading,
+.impact-donate {
+  grid-column: 1 / -1;
+  scroll-margin-top: 5.5rem;
+}
+
+.impact-reading {
+  padding: clamp(3.5rem, 8vw, 6.5rem) var(--page-padding);
+  background: var(--paper);
+}
+
+.impact-reading__inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-top: 0.5rem solid var(--cyan);
+}
+
+.impact-reading h2 {
+  margin: 0.75rem 0 0.5rem;
+  font-weight: 650;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.impact-reading .reading-form__intro {
+  font-size: 1.05rem;
+}
+
+.impact-reading .field label {
+  font-size: 0.85rem;
+}
+
+.impact-reading .field input,
+.impact-reading .field select,
+.impact-reading .field textarea {
+  min-height: 3rem;
+  font-size: 1rem;
+  border: 2px solid #8a8984;
+}
+
+.impact-reading .field textarea {
+  min-height: 7rem;
+}
+
+.impact-reading .button {
+  margin-top: 1rem;
+}
+
+.impact-reading__fallback a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Community Impact: donate band */
+.impact-donate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem 3rem;
+  padding: clamp(3.5rem, 8vw, 5.5rem) var(--page-padding);
+  color: var(--white);
+  background: var(--ink);
+}
+
+.impact-donate .eyebrow {
+  color: var(--cyan);
+}
+
+.impact-donate h2 {
+  max-width: 40rem;
+  margin-top: 1rem;
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.impact-donate p {
+  max-width: 40rem;
+  margin-top: 1.25rem;
+  color: #e4e3df;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.impact-donate .button--light {
+  margin-top: 0;
+  border: 2px solid var(--white);
+}
+
+.impact-donate .button--light:hover {
+  color: var(--ink);
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+@media (max-width: 560px) {
+  .hero__actions .button,
+  .impact-actions .button {
+    width: 100%;
+  }
+}
